@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('peminjamans', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // relasi ke users
+            $table->unsignedBigInteger('item_id'); // id dari VideoBooth / Tripod
+            $table->string('item_type'); // App\Models\VideoBooth / App\Models\Tripod
+            $table->integer('jumlah'); // jumlah barang yang dipinjam
+            $table->string('status')->default('dipinjam'); // status: dipinjam / dikembalikan
+            $table->timestamp('tanggal_pinjam')->nullable();
+            $table->timestamp('tanggal_kembali')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('peminjamans');
+    }
+};
